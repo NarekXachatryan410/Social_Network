@@ -47,6 +47,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             type={isPassword ? (showPassword ? "text" : "password") : type}
             className={clsx(
               "w-full bg-transparent px-4 py-3.5 text-sm text-white outline-none placeholder:text-zinc-500",
+              "autofill:bg-transparent autofill:shadow-[inset_0_0_0px_1000px_rgba(9,9,11,0.9)] autofill:text-white autofill:[-webkit-text-fill-color:white]",
               className
             )}
             {...props}
@@ -58,7 +59,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               onClick={() => setShowPassword((prev) => !prev)}
               className="pr-4 text-zinc-500 transition hover:text-zinc-200"
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
             </button>
           )}
         </div>
